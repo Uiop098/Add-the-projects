@@ -121,9 +121,12 @@
     backdrop-filter: blur(8px);
     animation: cardIn 0.8s cubic-bezier(.23,1,.32,1) both;
   }
+  
+  /* Added specific animation timings and accent colors for all 4 cards */
   .card:nth-child(1) { animation-delay: 0.1s; --accent: var(--neon-pink); }
   .card:nth-child(2) { animation-delay: 0.25s; --accent: #7c6bff; }
   .card:nth-child(3) { animation-delay: 0.4s; --accent: var(--neon-green); }
+  .card:nth-child(4) { animation-delay: 0.55s; --accent: var(--neon-gold); }
 
   @keyframes cardIn {
     from { opacity: 0; transform: translateY(40px) scale(0.95); }
@@ -167,8 +170,11 @@
     filter: drop-shadow(0 0 10px var(--accent, var(--neon-cyan)));
     animation: iconFloat 3s ease-in-out infinite;
   }
+  
   .card:nth-child(2) .card-icon { animation-delay: 0.5s; }
   .card:nth-child(3) .card-icon { animation-delay: 1s; }
+  .card:nth-child(4) .card-icon { animation-delay: 1.5s; }
+  
   @keyframes iconFloat {
     0%,100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
@@ -373,20 +379,16 @@
 </head>
 <body>
 
-<!-- PARTICLES -->
 <div id="particles"></div>
 
-<!-- HEADER -->
 <header>
   <div class="logo-line">UIOP098</div>
   <div class="sub">Project Hub &nbsp;/&nbsp; Select Your Experience</div>
   <div class="divider"></div>
 </header>
 
-<!-- CARDS -->
 <div class="grid">
 
-  <!-- Love Oracle -->
   <div class="card" onclick="launchProject('Love Oracle 💘', 'love_oracle.html')">
     <div class="card-icon">💘</div>
     <span class="card-tag" style="--accent:var(--neon-pink)">Interactive · Quiz</span>
@@ -397,7 +399,6 @@
     </button>
   </div>
 
-  <!-- Tic Tac Toe -->
   <div class="card" onclick="launchProject('Tic Tac Toe', 'tic_tac_toe.html')">
     <div class="card-icon">⚔️</div>
     <span class="card-tag" style="--accent:#7c6bff">Game · Strategy</span>
@@ -408,7 +409,6 @@
     </button>
   </div>
 
-  <!-- Ping Pong -->
   <div class="card" onclick="launchProject('Ping Pong', 'ping_pong.html')">
     <div class="card-icon">🏓</div>
     <span class="card-tag" style="--accent:var(--neon-green)">Game · Arcade</span>
@@ -419,11 +419,20 @@
     </button>
   </div>
 
+  <div class="card" onclick="launchProject('Snake & Ladder', 'https://uiop098.github.io/Snake-and-ladder-game-trial-/')">
+    <div class="card-icon">🐍</div>
+    <span class="card-tag" style="--accent:var(--neon-gold)">Game · Board</span>
+    <h2>Snake & Ladder</h2>
+    <p>A classic digital board game. Roll the dice, climb the ladders, and watch out for the slithering setbacks!</p>
+    <button class="card-btn" style="--accent:var(--neon-gold)">
+      Play <span class="btn-arrow">→</span>
+    </button>
+  </div>
+
 </div>
 
 <footer>UIOP098 &nbsp;·&nbsp; All Projects &nbsp;·&nbsp; Built with ❤️</footer>
 
-<!-- REDIRECT OVERLAY -->
 <div id="overlay">
   <div class="glitch-bars" id="glitchBars"></div>
 
@@ -500,6 +509,7 @@
         clearInterval(countdownInterval);
         document.getElementById('countNum').textContent = '🚀';
         setTimeout(() => {
+          // Standard redirect, keeping it entirely cohesive with the original logic. 
           window.location.href = url;
         }, 300);
       } else {
