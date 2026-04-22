@@ -122,11 +122,12 @@
     animation: cardIn 0.8s cubic-bezier(.23,1,.32,1) both;
   }
   
-  /* Added specific animation timings and accent colors for all 4 cards */
   .card:nth-child(1) { animation-delay: 0.1s; --accent: var(--neon-pink); }
   .card:nth-child(2) { animation-delay: 0.25s; --accent: #7c6bff; }
   .card:nth-child(3) { animation-delay: 0.4s; --accent: var(--neon-green); }
   .card:nth-child(4) { animation-delay: 0.55s; --accent: var(--neon-gold); }
+  /* Animation Line for Gallery (Line 105 approx) */
+  .card:nth-child(5) { animation-delay: 0.7s; --accent: var(--neon-cyan); }
 
   @keyframes cardIn {
     from { opacity: 0; transform: translateY(40px) scale(0.95); }
@@ -150,7 +151,6 @@
       inset 0 0 0 1px rgba(255,255,255,0.04);
   }
 
-  /* corner accent */
   .card::after {
     content: '';
     position: absolute;
@@ -174,6 +174,8 @@
   .card:nth-child(2) .card-icon { animation-delay: 0.5s; }
   .card:nth-child(3) .card-icon { animation-delay: 1s; }
   .card:nth-child(4) .card-icon { animation-delay: 1.5s; }
+  /* Icon Float Line for Gallery (Line 150 approx) */
+  .card:nth-child(5) .card-icon { animation-delay: 2s; }
   
   @keyframes iconFloat {
     0%,100% { transform: translateY(0); }
@@ -256,7 +258,6 @@
     opacity: 1; pointer-events: all;
   }
 
-  /* glitch bars */
   #overlay .glitch-bars {
     position: absolute; inset: 0;
     overflow: hidden;
@@ -347,7 +348,6 @@
   }
   .cancel-btn:hover { color: var(--neon-pink); }
 
-  /* ─── FOOTER ─── */
   footer {
     position: relative; z-index: 10;
     text-align: center;
@@ -358,7 +358,6 @@
     text-transform: uppercase;
   }
 
-  /* ─── PARTICLES ─── */
   .particle {
     position: fixed;
     width: 2px; height: 2px;
@@ -429,8 +428,6 @@
     </button>
   </div>
 
-</div>
-
   <div class="card" onclick="launchProject('3D Gallery', 'https://uiop098.github.io/3D-GALLERY/')">
     <div class="card-icon">🌀</div>
     <span class="card-tag" style="--accent:var(--neon-cyan)">Experiment · 3D</span>
@@ -441,14 +438,14 @@
     </button>
   </div>
 
+</div>
+
 <footer>UIOP098 &nbsp;·&nbsp; All Projects &nbsp;·&nbsp; Built with ❤️</footer>
 
 <div id="overlay">
   <div class="glitch-bars" id="glitchBars"></div>
-
   <div class="redirect-label">Redirecting to</div>
   <div class="redirect-title" id="overlayTitle">Project</div>
-
   <div class="portal-ring">
     <svg viewBox="0 0 160 160" fill="none">
       <circle cx="80" cy="80" r="70" stroke="url(#g1)" stroke-width="2" stroke-dasharray="12 8"/>
@@ -464,13 +461,11 @@
     </svg>
     <div class="countdown-num" id="countNum">3</div>
   </div>
-
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
   <button class="cancel-btn" onclick="cancelRedirect()">✕ Cancel</button>
 </div>
 
 <script>
-  // ── Particles ──
   const particleContainer = document.getElementById('particles');
   for (let i = 0; i < 30; i++) {
     const p = document.createElement('div');
@@ -490,38 +485,26 @@
     particleContainer.appendChild(p);
   }
 
-  // ── Redirect Logic ──
-  let redirectTimer = null;
   let countdownInterval = null;
   let targetUrl = '';
 
   function launchProject(name, url) {
     targetUrl = url;
     document.getElementById('overlayTitle').textContent = name;
-
-    // Show overlay with glitch
     const overlay = document.getElementById('overlay');
     overlay.classList.add('active');
     triggerGlitch();
 
-    // Countdown
     let count = 3;
     document.getElementById('countNum').textContent = count;
-
-    // Progress bar
-    setTimeout(() => {
-      document.getElementById('progressFill').classList.add('go');
-    }, 50);
+    setTimeout(() => { document.getElementById('progressFill').classList.add('go'); }, 50);
 
     countdownInterval = setInterval(() => {
       count--;
       if (count <= 0) {
         clearInterval(countdownInterval);
         document.getElementById('countNum').textContent = '🚀';
-        setTimeout(() => {
-          // Standard redirect, keeping it entirely cohesive with the original logic. 
-          window.location.href = url;
-        }, 300);
+        setTimeout(() => { window.location.href = url; }, 300);
       } else {
         document.getElementById('countNum').textContent = count;
         triggerGlitch();
@@ -532,19 +515,14 @@
   function triggerGlitch() {
     const bars = document.getElementById('glitchBars');
     bars.innerHTML = '';
-    const numBars = 6;
-    for (let i = 0; i < numBars; i++) {
+    for (let i = 0; i < 6; i++) {
       const bar = document.createElement('span');
-      const h = Math.random() * 3 + 1;
-      const top = Math.random() * 100;
-      const delay = Math.random() * 0.15;
-      const dur = 0.1 + Math.random() * 0.15;
       bar.style.cssText = `
-        top: ${top}%;
-        height: ${h}px;
+        top: ${Math.random() * 100}%;
+        height: ${Math.random() * 3 + 1}px;
         opacity: ${0.4 + Math.random() * 0.4};
         background: ${Math.random() > 0.5 ? 'var(--neon-cyan)' : 'var(--neon-pink)'};
-        animation: glitchBar ${dur}s ${delay}s ease forwards;
+        animation: glitchBar ${0.1 + Math.random() * 0.15}s ${Math.random() * 0.15}s ease forwards;
       `;
       bars.appendChild(bar);
     }
@@ -552,25 +530,15 @@
 
   function cancelRedirect() {
     clearInterval(countdownInterval);
-    const overlay = document.getElementById('overlay');
-    overlay.classList.remove('active');
-    document.getElementById('progressFill').classList.remove('go');
-    document.getElementById('progressFill').style.transition = 'none';
-    setTimeout(() => {
-      document.getElementById('progressFill').style.transition = 'width 3s linear';
-    }, 50);
+    document.getElementById('overlay').classList.remove('active');
+    const fill = document.getElementById('progressFill');
+    fill.classList.remove('go');
+    fill.style.transition = 'none';
+    setTimeout(() => { fill.style.transition = 'width 3s linear'; }, 50);
   }
 
-  // Glitch bar animation via stylesheet
   const style = document.createElement('style');
-  style.textContent = `
-    @keyframes glitchBar {
-      0% { transform: scaleX(0); opacity:1; }
-      40% { transform: scaleX(1); opacity:1; }
-      70% { transform: scaleX(1) translateX(30px); opacity:0.5; }
-      100% { transform: scaleX(0.3) translateX(100px); opacity:0; }
-    }
-  `;
+  style.textContent = `@keyframes glitchBar { 0% { transform: scaleX(0); opacity:1; } 40% { transform: scaleX(1); opacity:1; } 70% { transform: scaleX(1) translateX(30px); opacity:0.5; } 100% { transform: scaleX(0.3) translateX(100px); opacity:0; } }`;
   document.head.appendChild(style);
 </script>
 </body>
